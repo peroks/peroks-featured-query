@@ -205,14 +205,16 @@ function add_current_terms( array $query, array $taxonomies, int $post_id ): arr
 
 	// The later keys win, so the block's own filters replace the post's terms.
 	if ( isset( $tax_query['include'] ) || isset( $tax_query['exclude'] ) ) {
-		$included             = array_filter( $tax_query['include'] ?? [] );
-		$tax_query['include'] = [ ...$terms, ...$included ];
+		$own_terms            = array_filter( $tax_query['include'] ?? [] );
+		$tax_query['include'] = [ ...$terms, ...$own_terms ];
 	} else {
 		$own_terms = array_filter( $tax_query );
 		$tax_query = [ ...$terms, ...$own_terms ];
 	}
 
-	$query['taxQuery'] = $tax_query;
+	// Advanced Query Loop replaces core's taxonomy query later, and gets the terms that won to add them again.
+	$query['currentPostTerms'] = array_diff_key( $terms, $own_terms );
+	$query['taxQuery']         = $tax_query;
 	return $query;
 }
 
@@ -271,6 +273,49 @@ function apply_current_post_options( array $context, array $parsed_block, WP_Blo
 }
 
 /**
+ * Adds the terms of the current post to the filter of Advanced Query Loop, which replaces core's taxonomy query.
+ *
+ * A post has to match both. A taxonomy that the filter selects from is left out, so the filter wins. Terms that it
+ * excludes go together with the terms, and an emptied filter is no filter.
+ *
+ * @param array $query_vars The query vars.
+ * @param array $query      The `query` attribute of the block, with the terms of the current post.
+ */
+function add_terms_to_aql_tax_query( array $query_vars, array $query ): array {
+	$terms = $query['currentPostTerms'] ?? [];
+
+	// Core builds and nests the taxonomy query itself. Only Advanced Query Loop's `tax_query` replaces it.
+	if ( $terms && isset( $query['tax_query'] ) ) {
+		$tax_query = $query_vars['tax_query'] ?? [];
+		$clauses   = array_filter( $tax_query, 'is_array' );
+		$filters   = array_filter( $clauses, fn( $clause ) => 'NOT IN' !== ( $clause['operator'] ?? 'IN' ) );
+		$used      = array_column( $filters, 'taxonomy' );
+		$unused    = array_diff_key( $terms, array_flip( $used ) );
+		$added     = [];
+
+		foreach ( $unused as $taxonomy => $term_ids ) {
+			$added[] = [
+				'taxonomy'         => $taxonomy,
+				'terms'            => $term_ids,
+				'include_children' => false,
+			];
+		}
+
+		if ( $added && $tax_query ) {
+			$query_vars['tax_query'] = [
+				'relation' => 'AND',
+				$tax_query,
+				...$added,
+			];
+		} elseif ( $added ) {
+			$query_vars['tax_query'] = $added;
+		}
+	}
+
+	return $query_vars;
+}
+
+/**
  * Applies the featured and excluded posts of a core/query block to its query vars.
  *
  * @param array    $query_vars The query vars.
@@ -282,7 +327,9 @@ function filter_query_vars( array $query_vars, WP_Block $block ): array {
 	$featured = $query['featured'] ?? [];
 
 	$query_vars = add_excluded_posts( $query_vars, $excluded );
-	return add_featured_posts( $query_vars, $featured );
+	$query_vars = add_featured_posts( $query_vars, $featured );
+
+	return add_terms_to_aql_tax_query( $query_vars, $query );
 }
 
 /**

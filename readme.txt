@@ -41,9 +41,9 @@ Display handpicked posts first, and show related posts matching the category or 
 
 Both show posts in the same category as the post being viewed. Insert them like any other pattern, or choose one with **Change design** on a Query Loop block.
 
-= Works with Advanced Query Loop =
+= Compatibility =
 
-The two plugins can be used on the same block, and the excluded posts of both are left out. A taxonomy filter in Advanced Query Loop is used in place of matching the current post's terms, and posts it includes by hand are always listed.
+Tested with Advanced Query Loop. The two plugins can be used on the same block, and the excluded posts of both are left out. A taxonomy filter in Advanced Query Loop is combined with matching the current post's terms, except in a taxonomy the filter selects from, and posts it includes by hand are always listed.
 
 = Source code =
 

@@ -13,7 +13,7 @@ Display handpicked posts first in any Query Loop, and related posts from the cur
 - [Options](#options)
 - [How it works](#how-it-works)
 - [Patterns](#patterns)
-- [Advanced Query Loop](#advanced-query-loop)
+- [Compatibility](#compatibility)
 - [Hooks](#hooks)
 - [Known limits](#known-limits)
 - [Stored settings](#stored-settings)
@@ -83,6 +83,9 @@ While a single post or page is rendered, the plugin also fills in the block's ow
 
 None of this is saved. Other code sees the filled-in settings in `$block->context['query']`.
 
+Advanced Query Loop replaces core's taxonomy query with its own. The plugin then adds the current post's terms to the
+new query again, except in a taxonomy that its filter selects from.
+
 ## Patterns
 
 | Pattern             | Shows                                         |
@@ -97,12 +100,14 @@ design**.
 In WordPress 7 an inserted pattern opens with only its content editable: click **Edit pattern** to get the block's
 settings.
 
-## Advanced Query Loop
+## Compatibility
 
-The two can be used on the same block:
+Tested with [Advanced Query Loop](https://wordpress.org/plugins/advanced-query-loop/). The two can be used on the same
+block:
 
-- Its taxonomy filter replaces the block's own, the term matching included. With one, even an emptied one, the current
-  post's terms are not matched.
+- Its taxonomy filter and the term matching are combined, so a post has to match both. In a taxonomy that its filter
+  selects from, the filter wins and the current post's terms are not matched. Terms it excludes apply together with the
+  matching. An emptied filter is no filter.
 - The excluded posts of both are left out, and the current post with them.
 - The posts it includes by hand are listed, excluded or not.
 
