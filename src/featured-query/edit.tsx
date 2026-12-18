@@ -1,0 +1,115 @@
+/**
+ * External dependencies
+ */
+import type { ComponentType } from 'react';
+
+/**
+ * WordPress dependencies
+ */
+import { InspectorControls } from '@wordpress/block-editor';
+import { PanelBody, ToggleControl } from '@wordpress/components';
+import { store as coreDataStore } from '@wordpress/core-data';
+import { useSelect } from '@wordpress/data';
+import { __ } from '@wordpress/i18n';
+
+/**
+ * Internal dependencies
+ */
+import type { EditProps, PanelProps } from './types';
+import { PostSelection } from '../components/post-selection';
+import { TermCheckboxes } from '../components/term-checkboxes';
+
+/**
+ * The "Featured Query" panel of the core/query block.
+ */
+function FeaturedQueryPanel(props: PanelProps) {
+	const { attributes, setAttributes } = props;
+	const { query, excludeCurrentPost, currentPostTaxonomies = [] } = attributes;
+	const { postType = 'post', taxQuery, parents } = query;
+	const isTopLevel = parents?.length === 1 && parents[0] === 0;
+
+	// Core's own setting, from WordPress 7.1, wins when set. Core clears it to null where it doesn't offer it.
+	const isExcludingCurrent = Boolean(query.excludeCurrent ?? excludeCurrentPost);
+	const isHierarchical = useSelect(
+		(select) => {
+			const { getPostType } = select(coreDataStore);
+			return Boolean(getPostType(postType)?.hierarchical);
+		},
+		[postType]
+	);
+
+	// A taxonomy the list already includes terms from can't be matched too.
+	const isNested = taxQuery && ('include' in taxQuery || 'exclude' in taxQuery);
+	const included = isNested ? taxQuery.include : taxQuery;
+	const filtered = Object.entries(included || {}).filter(([, terms]) => (terms as number[]).length);
+	const filteredTaxonomies = filtered.map(([taxonomy]) => taxonomy);
+
+	const toggleExcludeCurrent = (value: boolean) => {
+		const excludeCurrent = value || null;
+		setAttributes({ excludeCurrentPost: value, query: { ...query, excludeCurrent } });
+	};
+
+	const toggleTopLevel = (value: boolean) => {
+		const topLevel = value ? [0] : [];
+		setAttributes({ query: { ...query, parents: topLevel } });
+	};
+
+	return (
+		<InspectorControls>
+			<PanelBody title={__('Featured Query', 'peroks-featured-query')} initialOpen={false}>
+				<PostSelection
+					label={__('Featured posts', 'peroks-featured-query')}
+					help={__('Listed first when they match the list’s filters.', 'peroks-featured-query')}
+					addLabel={__('Add featured posts', 'peroks-featured-query')}
+					postType={postType}
+					value={query.featured}
+					onChange={(featured) => setAttributes({ query: { ...query, featured } })}
+				/>
+				<PostSelection
+					label={__('Excluded posts', 'peroks-featured-query')}
+					addLabel={__('Add excluded posts', 'peroks-featured-query')}
+					postType={postType}
+					value={query.exclude}
+					onChange={(exclude) => setAttributes({ query: { ...query, exclude } })}
+				/>
+				<ToggleControl
+					label={__('Exclude current post', 'peroks-featured-query')}
+					checked={isExcludingCurrent}
+					onChange={toggleExcludeCurrent}
+					__nextHasNoMarginBottom
+				/>
+				{isHierarchical && (
+					<ToggleControl
+						label={__('Exclude all child posts', 'peroks-featured-query')}
+						checked={isTopLevel}
+						onChange={toggleTopLevel}
+						__nextHasNoMarginBottom
+					/>
+				)}
+				<TermCheckboxes
+					postType={postType}
+					exclude={filteredTaxonomies}
+					value={currentPostTaxonomies}
+					onChange={(value) => setAttributes({ currentPostTaxonomies: value })}
+				/>
+			</PanelBody>
+		</InspectorControls>
+	);
+}
+
+/**
+ * The edit component of the core/query block, with the "Featured Query" panel.
+ */
+export default function Edit(BlockEdit: ComponentType<EditProps>) {
+	return (props: EditProps) => {
+		if (props.name === 'core/query' && !props.attributes.query.inherit) {
+			return (
+				<>
+					<BlockEdit {...props} />
+					<FeaturedQueryPanel {...props} />
+				</>
+			);
+		}
+		return <BlockEdit {...props} />;
+	};
+}

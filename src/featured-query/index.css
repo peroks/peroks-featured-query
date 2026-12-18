@@ -1,0 +1,42 @@
+.peroks-featured-query-post-picker__results {
+	display: grid;
+	gap: 0.75rem;
+	margin-block: 1rem;
+	max-block-size: 50vh;
+	overflow-block: auto;
+	overflow-wrap: anywhere;
+	padding: 0.25rem;
+}
+
+.peroks-featured-query-sortable-list {
+	list-style: none;
+	margin: 0;
+}
+
+.peroks-featured-query-sortable-list__item {
+	margin: 0;
+
+	/* Specific enough to beat core's own button rules. */
+	.components-button:first-child {
+		flex: 1;
+		justify-content: flex-start;
+		min-inline-size: 0;
+		white-space: nowrap;
+
+		svg {
+			flex: 0 0 auto;
+		}
+	}
+}
+
+.peroks-featured-query-sortable-list__title {
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.peroks-featured-query-term-checkboxes {
+	/* The block inspector adds a margin to every control, on top of the gap. The element outweighs its selector. */
+	div.components-base-control {
+		margin-block-end: 0;
+	}
+}

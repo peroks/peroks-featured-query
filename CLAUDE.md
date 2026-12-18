@@ -1,0 +1,18 @@
+# Featured Query Loop
+
+WordPress plugin that adds a Featured Query panel to core's Query Loop block: feature posts, exclude posts, leave out
+the current post, leave out all child posts and match the current post's terms. Namespace `Peroks\Featured_Query`, text
+domain and slug `peroks-featured-query`. PHP 8.2+, WordPress 6.8+. See README.md for the behaviour and the architecture.
+
+- `Plugin` is a singleton. A build entry in `src/` has a `block.php` with its hooks and functions, and is required in
+  `Plugin`'s constructor. The block patterns are registered by `Plugin` itself.
+- `src/featured-query/block.php` sets the current post options in `render_block_context`, through core's `exclude` and
+  `taxQuery`, and lets core build the query. `query_loop_block_query_vars` only adds the featured posts and restores the
+  excluded posts after Advanced Query Loop. Nothing about the current post is ever saved in the block.
+- `src/featured-query/block.json` only marks the build entry and is never registered.
+- The editor script must not import `@wordpress/editor`: it also loads in the widgets editor.
+- `build/` is generated, never edit it.
+- Check with `npm run lint`, `npm run build` and `composer lint`.
+- Translations are made on translate.wordpress.org: the repo has only the `.pot` (`composer i18n:pot`), no `.po`, `.mo`
+  or `.json`, and no `Domain Path` header.
+- Releases: keep the version equal in the plugin header and `readme.txt` (`Stable tag`).

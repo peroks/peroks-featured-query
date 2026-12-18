@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<ruleset name="Featured Query Loop">
+	<file>patterns</file>
+	<file>src</file>
+	<file>peroks-featured-query.php</file>
+	<arg name="extensions" value="php" />
+	<config name="testVersion" value="8.2-" />
+	<config name="minimum_wp_version" value="6.8" />
+
+
+	<rule ref="WordPress-Extra">
+		<exclude name="Generic.CodeAnalysis.UnusedFunctionParameter" />
+		<exclude name="PEAR.Functions.FunctionCallSignature" />
+		<exclude name="Universal.Arrays.DisallowShortArraySyntax" />
+		<exclude name="Universal.Operators.DisallowShortTernary" />
+		<exclude name="WordPress.NamingConventions.ValidHookName" />
+		<exclude name="Universal.Operators.DisallowStandalonePostIncrementDecrement" />
+	</rule>
+
+	<!-- The main file is named like the plugin folder, as the plugin directory expects. -->
+	<rule ref="WordPress.Files.FileName.InvalidClassFileName">
+		<exclude-pattern>peroks-featured-query.php</exclude-pattern>
+	</rule>
+
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="peroks-featured-query" />
+			</property>
+		</properties>
+	</rule>
+
+	<rule ref="PHPCompatibilityWP" />
+</ruleset>

@@ -1,0 +1,181 @@
+# Copyright (C) 2026 Peroks
+# This file is distributed under the GPLv2 or later.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-18T21:58:16+00:00\n"
+"Project-Id-Version: Featured Query Loop 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/peroks-featured-query\n"
+"X-Domain: peroks-featured-query\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Plugin Name of the plugin
+#: peroks-featured-query.php:3
+msgid "Featured Query Loop"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: peroks-featured-query.php:5
+msgid "https://github.com/peroks/peroks-featured-query"
+msgstr ""
+
+#. Description of the plugin
+#: peroks-featured-query.php:4
+msgid "Display handpicked posts first in any Query Loop, and related posts from the current post's terms."
+msgstr ""
+
+#. Author of the plugin
+#: peroks-featured-query.php:9
+msgid "Peroks"
+msgstr ""
+
+#. Author URI of the plugin
+#: peroks-featured-query.php:10
+msgid "https://github.com/peroks"
+msgstr ""
+
+#: build/featured-query/block.php:82
+msgid "List these posts first."
+msgstr ""
+
+#: patterns/related-grid.php:15
+#: patterns/related-list.php:15
+msgid "Related posts"
+msgstr ""
+
+#: patterns/related-grid.php:27
+#: patterns/related-list.php:25
+msgid "No related posts found."
+msgstr ""
+
+#: peroks-featured-query.php:61
+msgid "Related posts, grid"
+msgstr ""
+
+#: peroks-featured-query.php:62
+msgid "Three related posts in a grid, with featured image, title, excerpt and date."
+msgstr ""
+
+#: peroks-featured-query.php:69
+msgid "Related posts, list"
+msgstr ""
+
+#: peroks-featured-query.php:70
+msgid "Five related posts in a list, with title and date."
+msgstr ""
+
+#: build/featured-query/index.js:1
+msgid "(no title)"
+msgstr ""
+
+#. Translators: 1: the post title, 2: the post ID, 3: the date the post is scheduled for.
+#: build/featured-query/index.js:4
+#, js-format
+msgid "%1$s (#%2$d, scheduled %3$s)"
+msgstr ""
+
+#: build/featured-query/index.js:4
+msgid "Search posts"
+msgstr ""
+
+#: build/featured-query/index.js:4
+msgid "No posts found."
+msgstr ""
+
+#: build/featured-query/index.js:4
+msgid "Cancel"
+msgstr ""
+
+#: build/featured-query/index.js:4
+msgid "Apply"
+msgstr ""
+
+#. Translators: what screen readers call an item that can be moved.
+#: build/featured-query/index.js:6
+msgid "sortable"
+msgstr ""
+
+#. Translators: %s is the title of the item.
+#: build/featured-query/index.js:9
+#, js-format
+msgid "Remove %s"
+msgstr ""
+
+#. Translators: %s is the title of the item.
+#: build/featured-query/index.js:11
+#, js-format
+msgid "Picked up %s."
+msgstr ""
+
+#. Translators: 1: the title of the item, 2: its new position.
+#: build/featured-query/index.js:13
+#, js-format
+msgid "%1$s moved to position %2$d."
+msgstr ""
+
+#. Translators: 1: the title of the item, 2: its position.
+#: build/featured-query/index.js:15
+#, js-format
+msgid "%1$s dropped at position %2$d."
+msgstr ""
+
+#. Translators: %s is the title of the item.
+#: build/featured-query/index.js:17
+#, js-format
+msgid "Moving %s was cancelled."
+msgstr ""
+
+#: build/featured-query/index.js:17
+msgid "To move an item, press space, use the arrow keys and press space again. Press escape to cancel."
+msgstr ""
+
+#. Translators: %d is the post ID.
+#: build/featured-query/index.js:20
+#, js-format
+msgid "Post ID: %d"
+msgstr ""
+
+#: build/featured-query/index.js:20
+msgid "Match current post terms"
+msgstr ""
+
+#: build/featured-query/index.js:20
+msgid "Only posts sharing a term in every checked taxonomy."
+msgstr ""
+
+#: build/featured-query/index.js:20
+msgid "Featured Query"
+msgstr ""
+
+#: build/featured-query/index.js:20
+msgid "Featured posts"
+msgstr ""
+
+#: build/featured-query/index.js:20
+msgid "Listed first when they match the list’s filters."
+msgstr ""
+
+#: build/featured-query/index.js:20
+msgid "Add featured posts"
+msgstr ""
+
+#: build/featured-query/index.js:20
+msgid "Excluded posts"
+msgstr ""
+
+#: build/featured-query/index.js:20
+msgid "Add excluded posts"
+msgstr ""
+
+#: build/featured-query/index.js:20
+msgid "Exclude current post"
+msgstr ""
+
+#: build/featured-query/index.js:20
+msgid "Exclude all child posts"
+msgstr ""
