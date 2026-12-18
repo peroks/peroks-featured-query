@@ -1,0 +1,10 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "peroks-featured-query/featured-query",
+	"title": "Featured Query",
+	"description": "Marks the build entry of the editor panel. Never registered as a block.",
+	"textdomain": "peroks-featured-query",
+	"editorScript": "file:index.js",
+	"editorStyle": "file:index.css"
+}

@@ -1,0 +1,77 @@
+{
+	"name": "@peroks/featured-query",
+	"description": "Display handpicked posts first in any Query Loop, and related posts from the current post's terms.",
+	"license": "GPL-2.0-or-later",
+	"author": {
+		"name": "Peroks",
+		"url": "https://github.com/peroks"
+	},
+	"private": true,
+	"engines": {
+		"node": "^24.15.0 || ^26",
+		"npm": "^11 || ^12"
+	},
+	"dependencies": {
+		"@dnd-kit/core": "~6.3",
+		"@dnd-kit/modifiers": "~9.0",
+		"@dnd-kit/sortable": "~10.0",
+		"@dnd-kit/utilities": "~3.2"
+	},
+	"devDependencies": {
+		"@types/react": "~18.3",
+		"@wordpress/block-editor": "~16.0",
+		"@wordpress/blocks": "~15.24",
+		"@wordpress/components": "~37.0",
+		"@wordpress/compose": "~8.4",
+		"@wordpress/core-data": "~7.51",
+		"@wordpress/data": "~10.51",
+		"@wordpress/date": "~5.51",
+		"@wordpress/element": "~8.3",
+		"@wordpress/eslint-plugin": "~29.0",
+		"@wordpress/hooks": "~4.51",
+		"@wordpress/html-entities": "~4.51",
+		"@wordpress/i18n": "~6.24",
+		"@wordpress/icons": "~15.2",
+		"@wordpress/prettier-config": "~5.3",
+		"@wordpress/scripts": "~37.3",
+		"@wordpress/stylelint-config": "~27.3",
+		"autoprefixer": "~10.7",
+		"cssnano": "~6.1",
+		"lint-staged": "~17.6",
+		"npm-run-all2": "~9.1",
+		"postcss": "~8.5",
+		"postcss-import": "~16.1",
+		"postcss-nesting": "~14.0",
+		"prettier": "~3.10",
+		"react": "~18.3",
+		"react-dom": "~18.3",
+		"typescript": "~6.0"
+	},
+	"overrides": {
+		"react-autosize-textarea": {
+			"react": "$react",
+			"react-dom": "$react-dom"
+		}
+	},
+	"scripts": {
+		"build": "wp-scripts build --webpack-copy-php",
+		"start": "wp-scripts start --webpack-copy-php",
+		"format": "prettier --write .",
+		"lint": "npm-run-all format --parallel lint:*",
+		"lint:css": "wp-scripts lint-style --allow-empty-input",
+		"lint:js": "wp-scripts lint-js",
+		"lint:ts": "tsc --noEmit",
+		"lint-staged": "lint-staged",
+		"package": "npm run build && bin/package.sh"
+	},
+	"lint-staged": {
+		"*.css": [
+			"prettier --write",
+			"wp-scripts lint-style"
+		],
+		"*.{js,ts,tsx}": [
+			"prettier --write",
+			"wp-scripts lint-js"
+		]
+	}
+}
