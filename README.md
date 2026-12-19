@@ -25,6 +25,8 @@ Display handpicked posts first in any Query Loop, and related posts from the cur
 Add a **Query Loop** block, or select one you already have, set its query type to **Custom** and open **Featured Query**
 in the block settings. Or insert one of the [patterns](#patterns).
 
+![The front end: the featured post comes first, although it is the oldest. The other posts follow by date, newest first. The star and the outline are the site's own styling.](.wordpress-org/screenshot-01.png)
+
 ## Why Peroks Featured Query Loop
 
 Display handpicked posts first, and show related posts matching the category or tags of the current post.
@@ -67,6 +69,8 @@ the same list.
   with the matching.
 - A current post without terms in a checked taxonomy gives an empty list.
 
+![The Featured Query panel in the Query Loop block settings: featured posts, excluded posts and the current post options.](.wordpress-org/screenshot-03.png)
+
 ## How it works
 
 Core builds the query. Core has no setting for featured posts, so the plugin adds them to the query variables and orders
@@ -99,6 +103,12 @@ design**.
 
 In WordPress 7 an inserted pattern opens with only its content editable: click **Edit pattern** to get the block's
 settings.
+
+![Related posts at the end of a single post: posts from the same category, with the featured post first.](.wordpress-org/screenshot-02.png)
+
+![The Related posts block in the editor: Exclude current post is on and Match current post terms is set to Categories, so only posts from the same category are listed.](.wordpress-org/screenshot-04.png)
+
+![The two Related posts patterns in the Query Loop block's pattern chooser.](.wordpress-org/screenshot-05.png)
 
 ## Compatibility
 
