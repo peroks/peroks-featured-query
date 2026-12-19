@@ -1,4 +1,4 @@
-# Featured Query Loop
+# Peroks Featured Query Loop
 
 [![WordPress 6.8+](https://img.shields.io/badge/WordPress-6.8%2B-21759b.svg)](https://wordpress.org/)
 [![PHP 8.2+](https://img.shields.io/badge/PHP-8.2%2B-777bb4.svg)](https://www.php.net/)
@@ -9,7 +9,7 @@ Display handpicked posts first in any Query Loop, and related posts from the cur
 ## Contents
 
 - [Getting started](#getting-started)
-- [Why Featured Query Loop](#why-featured-query-loop)
+- [Why Peroks Featured Query Loop](#why-peroks-featured-query-loop)
 - [Options](#options)
 - [How it works](#how-it-works)
 - [Patterns](#patterns)
@@ -25,7 +25,7 @@ Display handpicked posts first in any Query Loop, and related posts from the cur
 Add a **Query Loop** block, or select one you already have, set its query type to **Custom** and open **Featured Query**
 in the block settings. Or insert one of the [patterns](#patterns).
 
-## Why Featured Query Loop
+## Why Peroks Featured Query Loop
 
 Display handpicked posts first, and show related posts matching the category or tags of the current post.
 

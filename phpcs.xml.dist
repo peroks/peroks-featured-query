@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
-<ruleset name="Featured Query Loop">
+<ruleset name="Peroks Featured Query Loop">
 	<file>patterns</file>
 	<file>src</file>
 	<file>peroks-featured-query.php</file>

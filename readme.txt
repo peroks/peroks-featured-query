@@ -1,4 +1,4 @@
-=== Featured Query Loop ===
+=== Peroks Featured Query Loop ===
 Contributors: peroks
 Tags: featured posts, query loop, related posts, block
 Requires at least: 6.8
@@ -22,7 +22,7 @@ Featured and related posts are built with WordPress's own **Query Loop** block, 
 
 The options work for any post type, on any Query Loop block with the **Custom** query type, in posts, pages, templates and template parts. Each one is off until you set it, and page numbers, result counts and the "no results" text follow the same list.
 
-= Why Featured Query Loop =
+= Why Peroks Featured Query Loop =
 
 Display handpicked posts first, and show related posts matching the category or tags of the current post.
 
