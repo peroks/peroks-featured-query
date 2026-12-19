@@ -25,12 +25,16 @@ Display handpicked posts first in any Query Loop, and related posts from the cur
 Add a **Query Loop** block, or select one you already have, set its query type to **Custom** and open **Featured Query**
 in the block settings. Or insert one of the [patterns](#patterns).
 
+![The front end: the featured post comes first, although it is the oldest. The other posts follow by date, newest first. The star and the outline are the site's own CSS for the is-featured-post class.](.wordpress-org/screenshot-1.png)
+
 ## Why Peroks Featured Query Loop
 
 Display handpicked posts first, and show related posts matching the category or tags of the current post.
 
 - **Handpicked featured posts:** Display the most important posts first, in the order you choose, on your front page, on
   an archive or under an article. Other posts keep appearing after them.
+- **Style the featured posts:** Each featured post in the list gets the CSS class `is-featured-post`, for your theme or
+  Additional CSS to style. The plugin adds no styles of its own.
 - **Related posts:** Add them to a single template once. Each post then shows others that share its category, tag or
   custom taxonomy term, and matching posts join as you publish them. Optionally show handpicked posts first.
 - **Leave posts out:** Automatically exclude the current post, or handpick posts to leave out.
@@ -58,6 +62,9 @@ and template parts. Each one is off until you set it, and page numbers, result c
 the same list.
 
 - To list only posts you choose, feature them and set **Items per page** to their number.
+- To style the featured posts, use the class `is-featured-post` on their list items, for example
+  `.wp-block-post.is-featured-post { outline: 3px solid orange; }`. The class is added on the front end only, not in the
+  editor preview.
 - Sticky posts follow the block's own setting. While there are featured posts, sticky posts keep their normal place.
 - The editor preview applies featured and excluded posts, but not the term matching. It leaves out the current post only
   from WordPress 7.1, where core's own preview does.
@@ -66,6 +73,8 @@ the same list.
 - A taxonomy that the block already includes terms from is not matched: the filter wins. Excluded terms apply together
   with the matching.
 - A current post without terms in a checked taxonomy gives an empty list.
+
+![The Featured Query panel in the Query Loop block settings: featured posts, excluded posts and the current post options.](.wordpress-org/screenshot-3.png)
 
 ## How it works
 
@@ -99,6 +108,12 @@ design**.
 
 In WordPress 7 an inserted pattern opens with only its content editable: click **Edit pattern** to get the block's
 settings.
+
+![Related posts at the end of a single post: posts from the same category, with the featured post first.](.wordpress-org/screenshot-2.png)
+
+![The Related posts block in the editor: Exclude current post is on and Match current post terms is set to Categories, so only posts from the same category are listed.](.wordpress-org/screenshot-4.png)
+
+![The two Related posts patterns in the Query Loop block's pattern chooser.](.wordpress-org/screenshot-5.png)
 
 ## Compatibility
 

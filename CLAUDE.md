@@ -9,7 +9,9 @@ domain and slug `peroks-featured-query`. PHP 8.2+, WordPress 6.8+. See README.md
 - `src/featured-query/block.php` sets the current post options in `render_block_context`, through core's `exclude` and
   `taxQuery`, and lets core build the query. `query_loop_block_query_vars` adds the featured posts, restores the
   excluded posts after Advanced Query Loop and, where it has replaced `tax_query`, adds the current post's terms again
-  (`add_terms_to_aql_tax_query`). Nothing about the current post is ever saved in the block.
+  (`add_terms_to_aql_tax_query`). Nothing about the current post is ever saved in the block. `add_featured_post_class`
+  (`render_block_core/post-template`) adds `is-featured-post` to the list items of the featured posts with
+  `WP_HTML_Tag_Processor`, on the front end only. The plugin ships no front-end CSS.
 - `src/featured-query/block.json` only marks the build entry and is never registered.
 - The editor script must not import `@wordpress/editor`: it also loads in the widgets editor.
 - `build/` is generated, never edit it.

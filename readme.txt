@@ -27,6 +27,7 @@ The options work for any post type, on any Query Loop block with the **Custom** 
 Display handpicked posts first, and show related posts matching the category or tags of the current post.
 
 * **Handpicked featured posts:** Display the most important posts first, in the order you choose, on your front page, on an archive or under an article. Other posts keep appearing after them.
+* **Style the featured posts:** Each featured post in the list gets the CSS class `is-featured-post`, for your theme or Additional CSS to style. The plugin adds no styles of its own.
 * **Related posts:** Add them to a single template once. Each post then shows others that share its category, tag or custom taxonomy term, and matching posts join as you publish them. Optionally show handpicked posts first.
 * **Leave posts out:** Automatically exclude the current post, or handpick posts to leave out.
 * **Any post type:** Use it with posts, pages or custom post types.
@@ -68,6 +69,10 @@ WordPress 7 opens an inserted pattern with only its content editable. Click **Ed
 
 Yes. Feature them and set **Items per page** to the number of posts you chose.
 
+= How do I style the featured posts? =
+
+Each featured post in the list gets the CSS class `is-featured-post` on its list item. Use it in your theme or in Additional CSS, for example `.wp-block-post.is-featured-post { outline: 3px solid orange; }`. The class is added on the front end only, not in the editor preview.
+
 = Why is a featured post missing from the list? =
 
 Featured posts are only moved to the front. A post that the list's filters leave out, or that is not published, is not shown.
@@ -103,6 +108,14 @@ Your choice of what to list wins. With the sticky posts setting on **Only**, or 
 = Are subcategories matched? =
 
 No. A post is matched when it shares the same term as the post being viewed.
+
+== Screenshots ==
+
+1. The front end: the featured post comes first, although it is the oldest. The other posts follow by date, newest first. The star and the outline are the site's own CSS for the is-featured-post class.
+2. Related posts at the end of a single post: posts from the same category, with the featured post first.
+3. The Featured Query panel in the Query Loop block settings: featured posts, excluded posts and the current post options.
+4. The Related posts block in the editor: Exclude current post is on and Match current post terms is set to Categories, so only posts from the same category are listed.
+5. The two Related posts patterns in the Query Loop block's pattern chooser.
 
 == Changelog ==
 
