@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name:       Featured Query Loop
+ * Plugin Name:       Peroks Featured Query Loop
  * Description:       Display handpicked posts first in any Query Loop, and related posts from the current post's terms.
  * Plugin URI:        https://github.com/peroks/peroks-featured-query
  * Version:           1.0.0

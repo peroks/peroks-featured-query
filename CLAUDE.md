@@ -1,4 +1,4 @@
-# Featured Query Loop
+# Peroks Featured Query Loop
 
 WordPress plugin that adds a Featured Query panel to core's Query Loop block: feature posts, exclude posts, leave out
 the current post, leave out all child posts and match the current post's terms. Namespace `Peroks\Featured_Query`, text
