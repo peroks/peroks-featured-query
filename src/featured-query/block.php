@@ -12,6 +12,7 @@ declare( strict_types = 1 );
 namespace Peroks\Featured_Query;
 
 use WP_Block;
+use WP_HTML_Tag_Processor;
 use WP_Query;
 use WP_REST_Request;
 
@@ -34,6 +35,9 @@ add_filter( 'query_loop_block_query_vars', __NAMESPACE__ . '\filter_query_vars',
 
 // Order the featured posts first. Runs late, so other sorting filters don't get in front.
 add_filter( 'posts_orderby', __NAMESPACE__ . '\add_featured_orderby', 50, 2 );
+
+// Mark the featured posts of the list with a CSS class, for themes and users to style.
+add_filter( 'render_block_core/post-template', __NAMESPACE__ . '\add_featured_post_class', 10, 3 );
 
 /**
  * Adds the current post options to the core/query block type.
@@ -330,6 +334,40 @@ function filter_query_vars( array $query_vars, WP_Block $block ): array {
 	$query_vars = add_featured_posts( $query_vars, $featured );
 
 	return add_terms_to_aql_tax_query( $query_vars, $query );
+}
+
+/**
+ * Adds the CSS class `is-featured-post` to the list items of the featured posts.
+ *
+ * @param string   $content  The rendered post template.
+ * @param array    $block    The parsed block.
+ * @param WP_Block $instance The block instance, with the query of its parent in the context.
+ */
+function add_featured_post_class( string $content, array $block, WP_Block $instance ): string {
+	$featured = get_ids( $instance->context['query']['featured'] ?? [] );
+
+	if ( ! $featured ) {
+		return $content;
+	}
+
+	$tags  = new WP_HTML_Tag_Processor( $content );
+	$items = [
+		'tag_name'   => 'LI',
+		'class_name' => 'wp-block-post',
+	];
+
+	// The featured posts come first, so the loop usually ends after the first few items.
+	while ( $featured && $tags->next_tag( $items ) ) {
+		foreach ( $featured as $key => $post_id ) {
+			if ( $tags->has_class( "post-$post_id" ) ) {
+				$tags->add_class( 'is-featured-post' );
+				unset( $featured[ $key ] );
+				break;
+			}
+		}
+	}
+
+	return $tags->get_updated_html();
 }
 
 /**

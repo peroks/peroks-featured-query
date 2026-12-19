@@ -25,7 +25,7 @@ Display handpicked posts first in any Query Loop, and related posts from the cur
 Add a **Query Loop** block, or select one you already have, set its query type to **Custom** and open **Featured Query**
 in the block settings. Or insert one of the [patterns](#patterns).
 
-![The front end: the featured post comes first, although it is the oldest. The other posts follow by date, newest first. The star and the outline are the site's own styling.](.wordpress-org/screenshot-01.png)
+![The front end: the featured post comes first, although it is the oldest. The other posts follow by date, newest first. The star and the outline are the site's own CSS for the is-featured-post class.](.wordpress-org/screenshot-01.png)
 
 ## Why Peroks Featured Query Loop
 
@@ -33,6 +33,8 @@ Display handpicked posts first, and show related posts matching the category or 
 
 - **Handpicked featured posts:** Display the most important posts first, in the order you choose, on your front page, on
   an archive or under an article. Other posts keep appearing after them.
+- **Style the featured posts:** Each featured post in the list gets the CSS class `is-featured-post`, for your theme or
+  Additional CSS to style. The plugin adds no styles of its own.
 - **Related posts:** Add them to a single template once. Each post then shows others that share its category, tag or
   custom taxonomy term, and matching posts join as you publish them. Optionally show handpicked posts first.
 - **Leave posts out:** Automatically exclude the current post, or handpick posts to leave out.
@@ -60,6 +62,9 @@ and template parts. Each one is off until you set it, and page numbers, result c
 the same list.
 
 - To list only posts you choose, feature them and set **Items per page** to their number.
+- To style the featured posts, use the class `is-featured-post` on their list items, for example
+  `.wp-block-post.is-featured-post { outline: 3px solid orange; }`. The class is added on the front end only, not in the
+  editor preview.
 - Sticky posts follow the block's own setting. While there are featured posts, sticky posts keep their normal place.
 - The editor preview applies featured and excluded posts, but not the term matching. It leaves out the current post only
   from WordPress 7.1, where core's own preview does.
