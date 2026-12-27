@@ -12,18 +12,6 @@ Display handpicked posts first in any Query Loop, and related posts from the cur
 
 == Description ==
 
-Featured and related posts are built with WordPress's own **Query Loop** block, so they look the way you design them and follow your theme. The plugin adds a **Featured Query** panel to the block's settings:
-
-* **Featured posts:** posts you choose yourself, listed first, in the order you set. Only the order changes: the list's filters apply.
-* **Excluded posts:** posts left out of the list.
-* **Exclude current post:** the post being viewed is left out of the list.
-* **Exclude all child posts:** child posts are left out of the list, for hierarchical post types.
-* **Match current post terms:** only posts sharing a term with the post being viewed, such as a category or a tag. With several taxonomies checked, a post has to share a term in each of them.
-
-The options work for any post type, on any Query Loop block with the **Custom** query type, in posts, pages, templates and template parts. Each one is off until you set it, and page numbers, result counts and the "no results" text follow the same list.
-
-= Why Peroks Featured Query Loop =
-
 Display handpicked posts first, and show related posts matching the category or tags of the current post.
 
 * **Handpicked featured posts:** Display the most important posts first, in the order you choose, on your front page, on an archive or under an article. Other posts keep appearing after them.
@@ -34,6 +22,22 @@ Display handpicked posts first, and show related posts matching the category or 
 * **Built on Query Loop:** It is the WordPress Query Loop you know, with just a few extra options and no frontend scripts or styles.
 * **No lock-in:** If you deactivate the plugin, your lists still work as ordinary Query Loops.
 * **Tested with Advanced Query Loop:** Use both on the same block.
+
+= Getting started =
+
+Add a Query Loop block, or select one you already have, set its query type to **Custom** and open **Featured Query** in the block settings, or insert one of the two patterns.
+
+= Options =
+
+Featured and related posts are built with WordPress's own **Query Loop** block, so they look the way you design them and follow your theme. The plugin adds a **Featured Query** panel to the block's settings:
+
+* **Featured posts:** posts you choose yourself, listed first, in the order you set. Only the order changes: the list's filters apply.
+* **Excluded posts:** posts left out of the list.
+* **Exclude current post:** the post being viewed is left out of the list.
+* **Exclude all child posts:** child posts are left out of the list, for hierarchical post types.
+* **Match current post terms:** only posts sharing a term with the post being viewed, such as a category or a tag. With several taxonomies checked, a post has to share a term in each of them.
+
+The options work for any post type, on any Query Loop block with the **Custom** query type, in posts, pages, templates and template parts. Each one is off until you set it, and page numbers, result counts and the "no results" text follow the same list.
 
 = Ready-made patterns =
 
@@ -48,12 +52,12 @@ Tested with Advanced Query Loop. The two plugins can be used on the same block, 
 
 = Source code =
 
-The uncompressed JavaScript, TypeScript and CSS, the build tools and the full documentation are at [github.com/peroks/peroks-featured-query](https://github.com/peroks/peroks-featured-query). Build with `npm ci && npm run build`.
+The uncompressed JavaScript, TypeScript and CSS, the build tools and the full documentation ([DEVELOPERS.md](https://github.com/peroks/peroks-featured-query/blob/main/DEVELOPERS.md)) are at [github.com/peroks/peroks-featured-query](https://github.com/peroks/peroks-featured-query). Build with `npm ci && npm run build`.
 
 == Installation ==
 
 1. Install and activate the plugin from the Plugins screen.
-2. Add a Query Loop block, or select one you already have, set its query type to **Custom** and open **Featured Query** in the block settings, or insert one of the two patterns.
+2. See Getting started above.
 
 == Frequently Asked Questions ==
 
@@ -121,3 +125,8 @@ No. A post is matched when it shares the same term as the post being viewed.
 
 = 1.0.0 =
 * Initial release.
+* "Featured Query" panel on the Query Loop block, to feature posts, exclude posts, leave out the current post, leave out all child posts and match the current post's terms.
+* Featured posts get the CSS class `is-featured-post`.
+* Patterns "Related posts, grid" and "Related posts, list".
+* Works with Advanced Query Loop.
+* Filters for the current post and the terms to match.
