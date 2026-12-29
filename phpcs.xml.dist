@@ -32,10 +32,7 @@
 		</properties>
 	</rule>
 
-	<!--
-		The plugin directory review flags what these security sniffs find.
-		The include sniffs are off: we include our own files.
-	-->
+	<!-- The plugin directory review's security sniffs, without those for our own includes. -->
 	<rule ref="WordPressVIPMinimum">
 		<exclude name="WordPressVIPMinimum.Files.IncludingFile.NotAbsolutePath" />
 		<exclude name="WordPressVIPMinimum.Files.IncludingFile.UsingVariable" />
