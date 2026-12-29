@@ -121,6 +121,7 @@ function add_excluded_posts( array $query_vars, mixed $value ): array {
 	$ids      = get_ids( $value );
 	$excluded = array_unique( array_merge( $current, $ids ) );
 
+	// phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_post__not_in -- Excluding posts is the setting.
 	$query_vars['post__not_in'] = array_values( $excluded );
 	return $query_vars;
 }
@@ -262,7 +263,8 @@ function apply_current_post_options( array $context, array $parsed_block, WP_Blo
 
 			if ( $post_id ) {
 				if ( $exclude ) {
-					$excluded         = get_ids( $query['exclude'] ?? [] );
+					$excluded = get_ids( $query['exclude'] ?? [] );
+					// phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Excluding the current post is the setting.
 					$query['exclude'] = [ ...$excluded, $post_id ];
 				}
 
@@ -306,12 +308,14 @@ function add_terms_to_aql_tax_query( array $query_vars, array $query ): array {
 		}
 
 		if ( $added && $tax_query ) {
+			// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- Filtering by terms is the setting.
 			$query_vars['tax_query'] = [
 				'relation' => 'AND',
 				$tax_query,
 				...$added,
 			];
 		} elseif ( $added ) {
+			// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- Filtering by terms is the setting.
 			$query_vars['tax_query'] = $added;
 		}
 	}
