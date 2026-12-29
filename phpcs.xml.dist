@@ -7,14 +7,16 @@
 	<config name="testVersion" value="8.2-" />
 	<config name="minimum_wp_version" value="6.8" />
 
+	<rule ref="PHPCompatibilityWP" />
 
-	<rule ref="WordPress-Extra">
+	<rule ref="WordPress">
 		<exclude name="Generic.CodeAnalysis.UnusedFunctionParameter" />
 		<exclude name="PEAR.Functions.FunctionCallSignature" />
+		<exclude name="Squiz.Commenting.VariableComment.MissingVar" />
 		<exclude name="Universal.Arrays.DisallowShortArraySyntax" />
 		<exclude name="Universal.Operators.DisallowShortTernary" />
-		<exclude name="WordPress.NamingConventions.ValidHookName" />
 		<exclude name="Universal.Operators.DisallowStandalonePostIncrementDecrement" />
+		<exclude name="WordPress.NamingConventions.ValidHookName" />
 	</rule>
 
 	<!-- The main file is named like the plugin folder, as the plugin directory expects. -->
@@ -30,5 +32,14 @@
 		</properties>
 	</rule>
 
-	<rule ref="PHPCompatibilityWP" />
+	<!-- The plugin directory review's security sniffs, without those for our own includes. -->
+	<rule ref="WordPressVIPMinimum">
+		<exclude name="WordPressVIPMinimum.Files.IncludingFile.NotAbsolutePath" />
+		<exclude name="WordPressVIPMinimum.Files.IncludingFile.UsingVariable" />
+	</rule>
+
+	<!-- WordPressVIPMinimum turns this check off. -->
+	<rule ref="WordPress.Security.ValidatedSanitizedInput.MissingUnslash">
+		<severity>5</severity>
+	</rule>
 </ruleset>
