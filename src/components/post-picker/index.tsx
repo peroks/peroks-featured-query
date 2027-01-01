@@ -75,7 +75,7 @@ export function PostPicker(props: PostPickerProps) {
 	};
 
 	return (
-		<Modal title={title} onRequestClose={onClose} size="medium">
+		<Modal title={title} onRequestClose={onClose} className="peroks-featured-query-post-picker" size="medium">
 			<SearchControl
 				label={__('Search posts', 'peroks-featured-query')}
 				value={search}
