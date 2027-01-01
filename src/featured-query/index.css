@@ -1,4 +1,4 @@
-/* The list takes the height that's left in the dialog, so only the list scrolls and the buttons stay in view. */
+/* The dialog is taller and less padded than core's. Its list takes the height that's left, so only the list scrolls. */
 .components-modal__frame.peroks-featured-query-post-picker {
 	max-block-size: 90vh;
 	min-block-size: 20rem;
