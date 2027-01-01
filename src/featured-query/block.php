@@ -383,13 +383,18 @@ function add_featured_post_class( string $content, array $block, WP_Block $insta
 function add_featured_orderby( string $orderby, WP_Query $query ): string {
 	global $wpdb;
 
-	$featured = get_ids( $query->get( 'featured' ) );
+	// Set by add_featured_posts(), from the block or the REST request.
+	$featured = $query->get( 'featured' );
+
+	// Sanitized for the SQL below: absint() casts every ID, and zeros and repeats are dropped.
+	$featured = is_array( $featured ) ? array_map( 'absint', $featured ) : [];
+	$featured = array_values( array_unique( array_filter( $featured ) ) );
 
 	if ( $featured ) {
 		// FIELD() gives 0 to all other posts, so it is sorted descending, with the IDs reversed.
-		$reversed = array_reverse( $featured );
-		$ids      = join( ', ', $reversed );
-		$clauses  = array_filter( [ "FIELD( {$wpdb->posts}.ID, {$ids} ) DESC", $orderby ] );
+		// The IDs are safe in SQL without $wpdb->prepare(): absint() has cast every one of them above.
+		$post_ids = join( ', ', array_reverse( $featured ) );
+		$clauses  = array_filter( [ "FIELD( {$wpdb->posts}.ID, {$post_ids} ) DESC", $orderby ] );
 		$orderby  = join( ', ', $clauses );
 	}
 
