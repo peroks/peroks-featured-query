@@ -21,7 +21,7 @@ defined( 'ABSPATH' ) || exit;
 // Register the current post options on the core/query block.
 add_filter( 'register_block_type_args', __NAMESPACE__ . '\add_block_attributes', 10, 2 );
 
-// Let the editor preview list the featured posts first.
+// Apply the featured and excluded posts in the editor preview.
 add_action( 'rest_api_init', __NAMESPACE__ . '\add_rest_filters' );
 
 // Enqueue the editor panel of the core/query block.
@@ -30,7 +30,7 @@ add_action( 'enqueue_block_editor_assets', __NAMESPACE__ . '\enqueue_editor_asse
 // Turn the current post options into core's query settings.
 add_filter( 'render_block_context', __NAMESPACE__ . '\apply_current_post_options', 10, 3 );
 
-// Add the featured and excluded posts to the query. Runs after Advanced Query Loop.
+// Add the featured and excluded posts to the query and restore the current terms. Runs after Advanced Query Loop.
 add_filter( 'query_loop_block_query_vars', __NAMESPACE__ . '\filter_query_vars', 20, 2 );
 
 // Order the featured posts first. Runs late, so other sorting filters don't get in front.
@@ -328,6 +328,8 @@ function add_terms_to_aql_tax_query( array $query_vars, array $query ): array {
 
 /**
  * Applies the featured and excluded posts of a core/query block to its query vars.
+ *
+ * It also adds the current post's terms again where Advanced Query Loop has replaced core's taxonomy query.
  *
  * @param array    $query_vars The query vars.
  * @param WP_Block $block      The block running the query.

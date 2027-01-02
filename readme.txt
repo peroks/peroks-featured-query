@@ -120,7 +120,7 @@ No. A post is matched when it shares the same term as the post being viewed.
 1. The front end: the featured post comes first, although it is the oldest. The other posts follow by date, newest first. The star and the outline are the site's own CSS for the is-featured-post class.
 2. Related posts at the end of a single post: posts from the same category, with the featured post first.
 3. The Featured Query panel in the Query Loop block settings: featured posts, excluded posts and the current post options.
-4. The Related posts block in the editor: Exclude current post is on and Match current post terms is set to Categories, so only posts from the same category are listed.
+4. The Related posts block in the editor: Exclude current post is on and Match current post terms is set to Categories, so a visitor sees only posts from the same category.
 5. The two Related posts patterns in the Query Loop block's pattern chooser.
 
 == Changelog ==

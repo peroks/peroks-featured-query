@@ -93,7 +93,7 @@ settings.
 
 ![Related posts at the end of a single post: posts from the same category, with the featured post first.](.wordpress-org/screenshot-2.png)
 
-![The Related posts block in the editor: Exclude current post is on and Match current post terms is set to Categories, so only posts from the same category are listed.](.wordpress-org/screenshot-4.png)
+![The Related posts block in the editor: Exclude current post is on and Match current post terms is set to Categories, so a visitor sees only posts from the same category.](.wordpress-org/screenshot-4.png)
 
 ![The two Related posts patterns in the Query Loop block's pattern chooser.](.wordpress-org/screenshot-5.png)
 
