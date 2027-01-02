@@ -39,6 +39,8 @@ Featured and related posts are built with WordPress's own **Query Loop** block, 
 
 The options work for any post type, on any Query Loop block with the **Custom** query type, in posts, pages, templates and template parts. Each one is off until you set it, and page numbers, result counts and the "no results" text follow the same list.
 
+Featured and excluded posts are picked from the published posts of the block's post type.
+
 = Ready-made patterns =
 
 * **Related posts, grid:** three posts with featured image, title, excerpt and date.

@@ -1,4 +1,4 @@
-# Copyright (C) 2026 Peroks
+# Copyright (C) 2027 Peroks
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-21T21:48:11+00:00\n"
+"POT-Creation-Date: 2027-01-02T00:45:17+00:00\n"
 "Project-Id-Version: Peroks Featured Query Loop 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/peroks-featured-query\n"
 "X-Domain: peroks-featured-query\n"
@@ -73,109 +73,103 @@ msgstr ""
 msgid "(no title)"
 msgstr ""
 
-#. Translators: 1: the post title, 2: the post ID, 3: the date the post is scheduled for.
-#: build/featured-query/index.js:4
-#, js-format
-msgid "%1$s (#%2$d, scheduled %3$s)"
-msgstr ""
-
-#: build/featured-query/index.js:4
+#: build/featured-query/index.js:1
 msgid "Search posts"
 msgstr ""
 
-#: build/featured-query/index.js:4
+#: build/featured-query/index.js:1
 msgid "No posts found."
 msgstr ""
 
-#: build/featured-query/index.js:4
+#: build/featured-query/index.js:1
 msgid "Cancel"
 msgstr ""
 
-#: build/featured-query/index.js:4
+#: build/featured-query/index.js:1
 msgid "Apply"
 msgstr ""
 
 #. Translators: what screen readers call an item that can be moved.
-#: build/featured-query/index.js:6
+#: build/featured-query/index.js:3
 msgid "sortable"
 msgstr ""
 
 #. Translators: %s is the title of the item.
-#: build/featured-query/index.js:9
+#: build/featured-query/index.js:6
 #, js-format
 msgid "Remove %s"
 msgstr ""
 
 #. Translators: %s is the title of the item.
-#: build/featured-query/index.js:11
+#: build/featured-query/index.js:8
 #, js-format
 msgid "Picked up %s."
 msgstr ""
 
 #. Translators: 1: the title of the item, 2: its new position.
-#: build/featured-query/index.js:13
+#: build/featured-query/index.js:10
 #, js-format
 msgid "%1$s moved to position %2$d."
 msgstr ""
 
 #. Translators: 1: the title of the item, 2: its position.
-#: build/featured-query/index.js:15
+#: build/featured-query/index.js:12
 #, js-format
 msgid "%1$s dropped at position %2$d."
 msgstr ""
 
 #. Translators: %s is the title of the item.
-#: build/featured-query/index.js:17
+#: build/featured-query/index.js:14
 #, js-format
 msgid "Moving %s was cancelled."
 msgstr ""
 
-#: build/featured-query/index.js:17
+#: build/featured-query/index.js:14
 msgid "To move an item, press space, use the arrow keys and press space again. Press escape to cancel."
 msgstr ""
 
 #. Translators: %d is the post ID.
-#: build/featured-query/index.js:20
+#: build/featured-query/index.js:17
 #, js-format
 msgid "Post ID: %d"
 msgstr ""
 
-#: build/featured-query/index.js:20
+#: build/featured-query/index.js:17
 msgid "Match current post terms"
 msgstr ""
 
-#: build/featured-query/index.js:20
+#: build/featured-query/index.js:17
 msgid "Only posts sharing a term in every checked taxonomy."
 msgstr ""
 
-#: build/featured-query/index.js:20
-msgid "Featured Query"
-msgstr ""
-
-#: build/featured-query/index.js:20
+#: build/featured-query/index.js:17
 msgid "Featured posts"
 msgstr ""
 
-#: build/featured-query/index.js:20
-msgid "Listed first when they match the list’s filters."
-msgstr ""
-
-#: build/featured-query/index.js:20
-msgid "Add featured posts"
-msgstr ""
-
-#: build/featured-query/index.js:20
+#: build/featured-query/index.js:17
 msgid "Excluded posts"
 msgstr ""
 
-#: build/featured-query/index.js:20
+#: build/featured-query/index.js:17
+msgid "Featured Query"
+msgstr ""
+
+#: build/featured-query/index.js:17
+msgid "Listed first when they match the list’s filters."
+msgstr ""
+
+#: build/featured-query/index.js:17
+msgid "Add featured posts"
+msgstr ""
+
+#: build/featured-query/index.js:17
 msgid "Add excluded posts"
 msgstr ""
 
-#: build/featured-query/index.js:20
+#: build/featured-query/index.js:17
 msgid "Exclude current post"
 msgstr ""
 
-#: build/featured-query/index.js:20
+#: build/featured-query/index.js:17
 msgid "Exclude all child posts"
 msgstr ""

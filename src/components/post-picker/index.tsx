@@ -11,10 +11,9 @@ import {
 } from '@wordpress/components';
 import { useDebouncedInput } from '@wordpress/compose';
 import { useEntityRecords } from '@wordpress/core-data';
-import { dateI18n, getDate, getSettings } from '@wordpress/date';
 import { useState } from '@wordpress/element';
 import { decodeEntities } from '@wordpress/html-entities';
-import { __, sprintf } from '@wordpress/i18n';
+import { __ } from '@wordpress/i18n';
 
 /**
  * Internal dependencies
@@ -25,7 +24,7 @@ import type { PostPickerProps, PostRecord } from './types';
  * A dialog to search and check posts of one post type.
  */
 export function PostPicker(props: PostPickerProps) {
-	const { title, postType, status, value, onApply, onClose } = props;
+	const { title, postType, value, onApply, onClose } = props;
 	const [search, setSearch, debouncedSearch] = useDebouncedInput('');
 	const [checked, setChecked] = useState(value);
 
@@ -40,25 +39,15 @@ export function PostPicker(props: PostPickerProps) {
 		search: term,
 		orderby,
 		per_page: 100,
-		status,
+		// Published only. From WordPress 7.2 the list stays empty when REST leaves posts out, as it does with other
+		// users' scheduled ones.
+		status: 'publish',
 		context: 'view',
-		_fields: 'id,date,status,title',
+		_fields: 'id,title',
 	});
 
 	const getLabel = (record: PostRecord) => {
 		const name = decodeEntities(record.title?.rendered ?? '') || __('(no title)', 'peroks-featured-query');
-
-		if (record.status === 'future') {
-			// `getDate()` reads the string in the site's time zone, not the browser's.
-			const date = dateI18n(getSettings().formats.date, getDate(record.date), undefined);
-			return sprintf(
-				// Translators: 1: the post title, 2: the post ID, 3: the date the post is scheduled for.
-				__('%1$s (#%2$d, scheduled %3$s)', 'peroks-featured-query'),
-				name,
-				record.id,
-				date
-			);
-		}
 
 		// The ID tells apart posts with the same title.
 		return `${name} (#${record.id})`;
@@ -75,7 +64,7 @@ export function PostPicker(props: PostPickerProps) {
 	};
 
 	return (
-		<Modal title={title} onRequestClose={onClose} className="peroks-featured-query-post-picker" size="medium">
+		<Modal title={title} onRequestClose={onClose} className="peroks-featured-query-post-picker">
 			<SearchControl
 				label={__('Search posts', 'peroks-featured-query')}
 				value={search}

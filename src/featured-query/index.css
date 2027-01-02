@@ -1,7 +1,13 @@
-/* The dialog is taller and less padded than core's. Its list takes the height that's left, so only the list scrolls. */
+/*
+ * The dialog has a fixed size, so it stays put while searching, and less padding than core's. Its list takes the height
+ * that's left, so only the list scrolls. `dvh` leaves out a phone browser's toolbar.
+ */
 .components-modal__frame.peroks-featured-query-post-picker {
-	max-block-size: 90vh;
-	min-block-size: 20rem;
+	block-size: 35rem;
+	inline-size: 25rem;
+	margin-inline: auto;
+	max-block-size: 90dvh;
+	max-inline-size: 90vw;
 
 	.components-modal__header {
 		padding: 1rem;

@@ -5,4 +5,6 @@ export type PostSelectionProps = {
 	postType: string;
 	value?: number[];
 	onChange: (value: number[]) => void;
+	/** Opens the post picker. */
+	onAdd: () => void;
 };
