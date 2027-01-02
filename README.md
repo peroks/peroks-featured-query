@@ -88,6 +88,9 @@ Both use a custom query that leaves out the current post, matches its categories
 heading and a "No related posts found." text. They are offered in the inserter and by the Query Loop's **Change
 design**.
 
+After choosing one with **Change design**, check that the query type is **Custom**. WordPress keeps the block's own
+query type when you choose a design, and the plugin can't change that without intruding on the core block.
+
 In WordPress 7 an inserted pattern opens with only its content editable: click **Edit pattern** to get the block's
 settings.
 
@@ -107,6 +110,9 @@ block:
   matching. An emptied filter is no filter.
 - The excluded posts of both are left out, and the current post with them.
 - The posts it includes by hand are listed, excluded or not.
+
+Tested with [WooCommerce](https://wordpress.org/plugins/woocommerce/): its Product Collection block works as usual, and
+a Query Loop can feature products.
 
 ## Known limits
 

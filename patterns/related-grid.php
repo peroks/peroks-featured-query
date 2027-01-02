@@ -9,7 +9,7 @@ declare( strict_types = 1 );
 
 defined( 'ABSPATH' ) || exit;
 ?>
-<!-- wp:query {"query":{"perPage":3,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","search":"","exclude":[],"excludeCurrent":true,"sticky":"ignore","inherit":false},"excludeCurrentPost":true,"currentPostTaxonomies":["category"]} -->
+<!-- wp:query {"query":{"perPage":3,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","search":"","exclude":[],"featuredPosts":[],"excludeCurrent":true,"sticky":"ignore","inherit":false},"excludeCurrentPost":true,"currentPostTaxonomies":["category"]} -->
 <div class="wp-block-query">
 	<!-- wp:heading -->
 	<h2 class="wp-block-heading"><?php esc_html_e( 'Related posts', 'peroks-featured-query' ); ?></h2>

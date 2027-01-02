@@ -48,9 +48,13 @@ Featured and excluded posts are picked from the published posts of the block's p
 
 Both show posts in the same category as the post being viewed. Insert them like any other pattern, or choose one with **Change design** on a Query Loop block.
 
+After choosing one there, check that the query type is **Custom**. WordPress keeps the block's own query type when you choose a design, and the plugin can't change that without intruding on the core block.
+
 = Compatibility =
 
 Tested with Advanced Query Loop. The two plugins can be used on the same block, and the excluded posts of both are left out. A taxonomy filter in Advanced Query Loop is combined with matching the current post's terms, except in a taxonomy the filter selects from, and posts it includes by hand are always listed.
+
+Tested with WooCommerce: its Product Collection block works as usual, and a Query Loop can feature products.
 
 = Source code =
 

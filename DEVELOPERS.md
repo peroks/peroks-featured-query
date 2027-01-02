@@ -17,8 +17,8 @@ Core builds the query. Core has no setting for featured posts, so the plugin add
 them first. The other posts keep the block's own order: the plugin only puts a `FIELD()` clause in front of it, in
 `posts_orderby` at priority 50.
 
-The REST API of public post types takes the same list in a `featured` parameter, which the editor preview uses:
-`/wp/v2/posts?featured[]=12&featured[]=7`.
+The REST API of public post types takes the same list in a `featuredPosts` parameter, which the editor preview uses:
+`/wp/v2/posts?featuredPosts[]=12&featuredPosts[]=7`.
 
 While a single post or page is rendered, the plugin also fills in the block's own settings:
 
@@ -61,7 +61,7 @@ their query), and the query itself with `query_loop_block_query_vars` after prio
 
 | Setting                  | Where in `core/query`             |
 | :----------------------- | :-------------------------------- |
-| Featured posts           | `query.featured`                  |
+| Featured posts           | `query.featuredPosts`             |
 | Excluded posts           | `query.exclude` (core's own)      |
 | Exclude current post     | `excludeCurrentPost` (see below)  |
 | Exclude all child posts  | `query.parents` (core's own: `0`) |

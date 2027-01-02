@@ -31,15 +31,15 @@ function FeaturedQueryPanel(props: PanelProps) {
 	const isTopLevel = parents?.length === 1 && parents[0] === 0;
 
 	// The list the post picker is open for.
-	const [picking, setPicking] = useState<'featured' | 'exclude'>();
+	const [picking, setPicking] = useState<'featuredPosts' | 'exclude'>();
 	const featuredLabel = __('Featured posts', 'peroks-featured-query');
 	const excludedLabel = __('Excluded posts', 'peroks-featured-query');
-	const pickerTitle = picking === 'featured' ? featuredLabel : excludedLabel;
+	const pickerTitle = picking === 'featuredPosts' ? featuredLabel : excludedLabel;
 
 	// A hand-written block can have anything for a list of posts.
-	const featuredIds = Array.isArray(query.featured) ? query.featured : [];
+	const featuredIds = Array.isArray(query.featuredPosts) ? query.featuredPosts : [];
 	const excludedIds = Array.isArray(query.exclude) ? query.exclude : [];
-	const pickerValue = picking === 'featured' ? featuredIds : excludedIds;
+	const pickerValue = picking === 'featuredPosts' ? featuredIds : excludedIds;
 
 	// Core's own setting, from WordPress 7.1, wins when set. Core clears it to null where it doesn't offer it.
 	const isExcludingCurrent = Boolean(query.excludeCurrent ?? excludeCurrentPost);
@@ -77,8 +77,8 @@ function FeaturedQueryPanel(props: PanelProps) {
 						addLabel={__('Add featured posts', 'peroks-featured-query')}
 						postType={postType}
 						value={featuredIds}
-						onChange={(featured) => setAttributes({ query: { ...query, featured } })}
-						onAdd={() => setPicking('featured')}
+						onChange={(featuredPosts) => setAttributes({ query: { ...query, featuredPosts } })}
+						onAdd={() => setPicking('featuredPosts')}
 					/>
 					<PostSelection
 						label={excludedLabel}
