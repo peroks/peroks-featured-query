@@ -354,7 +354,10 @@ function filter_query_vars( array $query_vars, WP_Block $block ): array {
  * @param WP_Block $instance The block instance, with the query of its parent in the context.
  */
 function add_featured_post_class( string $content, array $block, WP_Block $instance ): string {
-	$featured = get_ids( $instance->context['query']['featured'] ?? [] );
+	$query = $instance->context['query'] ?? [];
+
+	// A Default query lists the template's own posts, whatever featured posts the block still holds.
+	$featured = empty( $query['inherit'] ) ? get_ids( $query['featured'] ?? [] ) : [];
 
 	if ( ! $featured ) {
 		return $content;
