@@ -36,6 +36,11 @@ function FeaturedQueryPanel(props: PanelProps) {
 	const excludedLabel = __('Excluded posts', 'peroks-featured-query');
 	const pickerTitle = picking === 'featured' ? featuredLabel : excludedLabel;
 
+	// A hand-written block can have anything for a list of posts.
+	const featuredIds = Array.isArray(query.featured) ? query.featured : [];
+	const excludedIds = Array.isArray(query.exclude) ? query.exclude : [];
+	const pickerValue = picking === 'featured' ? featuredIds : excludedIds;
+
 	// Core's own setting, from WordPress 7.1, wins when set. Core clears it to null where it doesn't offer it.
 	const isExcludingCurrent = Boolean(query.excludeCurrent ?? excludeCurrentPost);
 	const isHierarchical = useSelect(
@@ -47,8 +52,8 @@ function FeaturedQueryPanel(props: PanelProps) {
 	);
 
 	// A taxonomy the list already includes terms from can't be matched too.
-	const isNested = taxQuery && ('include' in taxQuery || 'exclude' in taxQuery);
-	// A hand-written block can have `null` for the terms.
+	// A hand-written block can have a string for `taxQuery`, or `null` for the terms.
+	const isNested = taxQuery && typeof taxQuery === 'object' && ('include' in taxQuery || 'exclude' in taxQuery);
 	const included = ((isNested ? taxQuery.include : taxQuery) || {}) as Record<string, number[] | null>;
 	const filteredTaxonomies = Object.keys(included).filter((taxonomy) => included[taxonomy]?.length);
 
@@ -71,7 +76,7 @@ function FeaturedQueryPanel(props: PanelProps) {
 						help={__('Listed first when they match the list’s filters.', 'peroks-featured-query')}
 						addLabel={__('Add featured posts', 'peroks-featured-query')}
 						postType={postType}
-						value={query.featured}
+						value={featuredIds}
 						onChange={(featured) => setAttributes({ query: { ...query, featured } })}
 						onAdd={() => setPicking('featured')}
 					/>
@@ -79,7 +84,7 @@ function FeaturedQueryPanel(props: PanelProps) {
 						label={excludedLabel}
 						addLabel={__('Add excluded posts', 'peroks-featured-query')}
 						postType={postType}
-						value={query.exclude}
+						value={excludedIds}
 						onChange={(exclude) => setAttributes({ query: { ...query, exclude } })}
 						onAdd={() => setPicking('exclude')}
 					/>
@@ -110,7 +115,7 @@ function FeaturedQueryPanel(props: PanelProps) {
 				<PostPicker
 					title={pickerTitle}
 					postType={postType}
-					value={query[picking] || []}
+					value={pickerValue}
 					onApply={(value) => setAttributes({ query: { ...query, [picking]: value } })}
 					onClose={() => setPicking(undefined)}
 				/>

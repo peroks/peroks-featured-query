@@ -206,11 +206,12 @@ function add_current_terms( array $query, array $taxonomies, int $post_id ): arr
 		}
 	}
 
-	$tax_query = empty( $query['taxQuery'] ) ? [] : $query['taxQuery'];
+	// A hand-written block can have anything here, so both this and `include` are cast.
+	$tax_query = (array) ( $query['taxQuery'] ?? [] );
 
 	// The later keys win, so the block's own filters replace the post's terms.
 	if ( isset( $tax_query['include'] ) || isset( $tax_query['exclude'] ) ) {
-		$own_terms            = array_filter( $tax_query['include'] ?? [] );
+		$own_terms            = array_filter( (array) ( $tax_query['include'] ?? [] ) );
 		$tax_query['include'] = [ ...$terms, ...$own_terms ];
 	} else {
 		$own_terms = array_filter( $tax_query );
@@ -240,11 +241,12 @@ function apply_current_post_options( array $context, array $parsed_block, WP_Blo
 		// Core's own setting, from WordPress 7.1, wins when set.
 		$own_exclude = $parent_block->attributes['excludeCurrentPost'];
 		$exclude     = $parent_block->attributes['query']['excludeCurrent'] ?? $own_exclude;
-		$taxonomies  = $parent_block->attributes['currentPostTaxonomies'];
+		// Core's validation lets any single value through as an array.
+		$taxonomies = array_filter( (array) $parent_block->attributes['currentPostTaxonomies'] );
 
 		if ( $exclude || $taxonomies ) {
-			// A child such as a Group has no query of its own yet.
-			$query = $context['query'] ?? $parent_block->attributes['query'];
+			// A child such as a Group has no query of its own yet. Core's validation lets "" through as an object.
+			$query = (array) ( $context['query'] ?? $parent_block->attributes['query'] );
 
 			// Core doesn't check for a single view, so the plugin's exclusion takes the place of core's.
 			if ( $own_exclude ) {
@@ -331,7 +333,8 @@ function add_terms_to_aql_tax_query( array $query_vars, array $query ): array {
  * @param WP_Block $block      The block running the query.
  */
 function filter_query_vars( array $query_vars, WP_Block $block ): array {
-	$query    = $block->context['query'] ?? [];
+	// Core's validation lets "" through as an object.
+	$query    = (array) ( $block->context['query'] ?? [] );
 	$excluded = $query['exclude'] ?? [];
 	$featured = $query['featured'] ?? [];
 

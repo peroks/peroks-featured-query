@@ -15,17 +15,13 @@ import type { PostRecord } from '../post-picker/types';
 import type { PostSelectionProps } from './types';
 import { SortableList } from '../sortable-list';
 
-const EMPTY_IDS: number[] = [];
-
 /**
  * A sortable list of posts, with a button to add more.
  */
 export function PostSelection(props: PostSelectionProps) {
-	const { label, help, addLabel, postType, value: saved, onChange, onAdd } = props;
-	// A hand-written block can have "" for a list.
-	const value = saved || EMPTY_IDS;
-	const addButton = useRef<HTMLButtonElement>(null);
+	const { label, help, addLabel, postType, value, onChange, onAdd } = props;
 	const { baseControlProps, controlProps } = useBaseControlProps({ help });
+	const addButton = useRef<HTMLButtonElement>(null);
 
 	const { records } = useEntityRecords<PostRecord>(
 		'postType',
@@ -36,11 +32,8 @@ export function PostSelection(props: PostSelectionProps) {
 
 	const items = value.map((id) => {
 		const found = records?.find((record) => record.id === id)?.title?.rendered;
-		const fallback = sprintf(
-			// Translators: %d is the post ID.
-			__('Post ID: %d', 'peroks-featured-query'),
-			id
-		);
+		// Translators: %d is the post ID.
+		const fallback = sprintf(__('Post ID: %d', 'peroks-featured-query'), id);
 		const title = found ? decodeEntities(found) : fallback;
 		return { id, title };
 	});

@@ -3,7 +3,7 @@ export type PostSelectionProps = {
 	help?: string;
 	addLabel: string;
 	postType: string;
-	value?: number[];
+	value: number[];
 	onChange: (value: number[]) => void;
 	/** Opens the post picker. */
 	onAdd: () => void;
