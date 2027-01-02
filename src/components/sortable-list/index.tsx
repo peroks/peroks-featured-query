@@ -139,7 +139,8 @@ export function SortableList(props: SortableListProps) {
 			onDragEnd={onDragEnd}
 			sensors={sensors}
 		>
-			<SortableContext items={ids} strategy={verticalListSortingStrategy}>
+			{/* The items, as dnd-kit crashes on a bare `null` ID, which a hand-written block can have. */}
+			<SortableContext items={items} strategy={verticalListSortingStrategy}>
 				<ul className="peroks-featured-query-sortable-list" aria-label={label}>
 					{items.map((item) => (
 						<Item key={item.id} item={item} onRemove={() => onRemove(item.id)} />

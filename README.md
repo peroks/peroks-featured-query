@@ -59,6 +59,7 @@ The options work for any post type, on any Query Loop block with the **Custom** 
 and template parts. Each one is off until you set it, and page numbers, result counts and the "no results" text follow
 the same list.
 
+- Featured and excluded posts are picked from the published posts of the block's post type.
 - To list only posts you choose, feature them and set **Items per page** to their number.
 - To style the featured posts, use the class `is-featured-post` on their list items. The class is added on the front end
   only, not in the editor preview.
@@ -92,7 +93,7 @@ settings.
 
 ![Related posts at the end of a single post: posts from the same category, with the featured post first.](.wordpress-org/screenshot-2.png)
 
-![The Related posts block in the editor: Exclude current post is on and Match current post terms is set to Categories, so only posts from the same category are listed.](.wordpress-org/screenshot-4.png)
+![The Related posts block in the editor: Exclude current post is on and Match current post terms is set to Categories, so a visitor sees only posts from the same category.](.wordpress-org/screenshot-4.png)
 
 ![The two Related posts patterns in the Query Loop block's pattern chooser.](.wordpress-org/screenshot-5.png)
 

@@ -10,12 +10,14 @@ import { InspectorControls } from '@wordpress/block-editor';
 import { PanelBody, ToggleControl } from '@wordpress/components';
 import { store as coreDataStore } from '@wordpress/core-data';
 import { useSelect } from '@wordpress/data';
+import { useState } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 
 /**
  * Internal dependencies
  */
 import type { EditProps, PanelProps } from './types';
+import { PostPicker } from '../components/post-picker';
 import { PostSelection } from '../components/post-selection';
 import { TermCheckboxes } from '../components/term-checkboxes';
 
@@ -28,6 +30,17 @@ function FeaturedQueryPanel(props: PanelProps) {
 	const { postType = 'post', taxQuery, parents } = query;
 	const isTopLevel = parents?.length === 1 && parents[0] === 0;
 
+	// The list the post picker is open for.
+	const [picking, setPicking] = useState<'featured' | 'exclude'>();
+	const featuredLabel = __('Featured posts', 'peroks-featured-query');
+	const excludedLabel = __('Excluded posts', 'peroks-featured-query');
+	const pickerTitle = picking === 'featured' ? featuredLabel : excludedLabel;
+
+	// A hand-written block can have anything for a list of posts.
+	const featuredIds = Array.isArray(query.featured) ? query.featured : [];
+	const excludedIds = Array.isArray(query.exclude) ? query.exclude : [];
+	const pickerValue = picking === 'featured' ? featuredIds : excludedIds;
+
 	// Core's own setting, from WordPress 7.1, wins when set. Core clears it to null where it doesn't offer it.
 	const isExcludingCurrent = Boolean(query.excludeCurrent ?? excludeCurrentPost);
 	const isHierarchical = useSelect(
@@ -39,10 +52,10 @@ function FeaturedQueryPanel(props: PanelProps) {
 	);
 
 	// A taxonomy the list already includes terms from can't be matched too.
-	const isNested = taxQuery && ('include' in taxQuery || 'exclude' in taxQuery);
-	const included = isNested ? taxQuery.include : taxQuery;
-	const filtered = Object.entries(included || {}).filter(([, terms]) => (terms as number[]).length);
-	const filteredTaxonomies = filtered.map(([taxonomy]) => taxonomy);
+	// A hand-written block can have a string for `taxQuery`, or `null` for the terms.
+	const isNested = taxQuery && typeof taxQuery === 'object' && ('include' in taxQuery || 'exclude' in taxQuery);
+	const included = ((isNested ? taxQuery.include : taxQuery) || {}) as Record<string, number[] | null>;
+	const filteredTaxonomies = Object.keys(included).filter((taxonomy) => included[taxonomy]?.length);
 
 	const toggleExcludeCurrent = (value: boolean) => {
 		const excludeCurrent = value || null;
@@ -55,45 +68,59 @@ function FeaturedQueryPanel(props: PanelProps) {
 	};
 
 	return (
-		<InspectorControls>
-			<PanelBody title={__('Featured Query', 'peroks-featured-query')} initialOpen={false}>
-				<PostSelection
-					label={__('Featured posts', 'peroks-featured-query')}
-					help={__('Listed first when they match the list’s filters.', 'peroks-featured-query')}
-					addLabel={__('Add featured posts', 'peroks-featured-query')}
-					postType={postType}
-					value={query.featured}
-					onChange={(featured) => setAttributes({ query: { ...query, featured } })}
-				/>
-				<PostSelection
-					label={__('Excluded posts', 'peroks-featured-query')}
-					addLabel={__('Add excluded posts', 'peroks-featured-query')}
-					postType={postType}
-					value={query.exclude}
-					onChange={(exclude) => setAttributes({ query: { ...query, exclude } })}
-				/>
-				<ToggleControl
-					label={__('Exclude current post', 'peroks-featured-query')}
-					checked={isExcludingCurrent}
-					onChange={toggleExcludeCurrent}
-					__nextHasNoMarginBottom
-				/>
-				{isHierarchical && (
+		<>
+			<InspectorControls>
+				<PanelBody title={__('Featured Query', 'peroks-featured-query')} initialOpen={false}>
+					<PostSelection
+						label={featuredLabel}
+						help={__('Listed first when they match the list’s filters.', 'peroks-featured-query')}
+						addLabel={__('Add featured posts', 'peroks-featured-query')}
+						postType={postType}
+						value={featuredIds}
+						onChange={(featured) => setAttributes({ query: { ...query, featured } })}
+						onAdd={() => setPicking('featured')}
+					/>
+					<PostSelection
+						label={excludedLabel}
+						addLabel={__('Add excluded posts', 'peroks-featured-query')}
+						postType={postType}
+						value={excludedIds}
+						onChange={(exclude) => setAttributes({ query: { ...query, exclude } })}
+						onAdd={() => setPicking('exclude')}
+					/>
 					<ToggleControl
-						label={__('Exclude all child posts', 'peroks-featured-query')}
-						checked={isTopLevel}
-						onChange={toggleTopLevel}
+						label={__('Exclude current post', 'peroks-featured-query')}
+						checked={isExcludingCurrent}
+						onChange={toggleExcludeCurrent}
 						__nextHasNoMarginBottom
 					/>
-				)}
-				<TermCheckboxes
+					{isHierarchical && (
+						<ToggleControl
+							label={__('Exclude all child posts', 'peroks-featured-query')}
+							checked={isTopLevel}
+							onChange={toggleTopLevel}
+							__nextHasNoMarginBottom
+						/>
+					)}
+					<TermCheckboxes
+						postType={postType}
+						exclude={filteredTaxonomies}
+						value={currentPostTaxonomies}
+						onChange={(value) => setAttributes({ currentPostTaxonomies: value })}
+					/>
+				</PanelBody>
+			</InspectorControls>
+			{/* Outside the panel, as the editor closes the sidebar when the window gets narrow. */}
+			{picking && (
+				<PostPicker
+					title={pickerTitle}
 					postType={postType}
-					exclude={filteredTaxonomies}
-					value={currentPostTaxonomies}
-					onChange={(value) => setAttributes({ currentPostTaxonomies: value })}
+					value={pickerValue}
+					onApply={(value) => setAttributes({ query: { ...query, [picking]: value } })}
+					onClose={() => setPicking(undefined)}
 				/>
-			</PanelBody>
-		</InspectorControls>
+			)}
+		</>
 	);
 }
 

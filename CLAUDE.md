@@ -13,14 +13,15 @@ the hooks and the architecture.
   (`add_terms_to_aql_tax_query`). Nothing about the current post is ever saved in the block. `add_featured_post_class`
   (`render_block_core/post-template`) adds `is-featured-post` to the list items of the featured posts with
   `WP_HTML_Tag_Processor`, on the front end only. The plugin ships no front-end CSS.
-- `src/featured-query/block.json` only marks the build entry and is never registered.
+- `src/featured-query/block.json` only marks the build entry: it is never registered and is left out of the zip.
 - The editor script must not import `@wordpress/editor`: it also loads in the widgets editor.
 - `build/` is generated, never edit it.
 - Check with `npm run lint`, `npm run build` and `composer lint`.
 - Translations are made on translate.wordpress.org: the repo has only the `.pot` (`composer i18n:pot`), no `.po`, `.mo`
   or `.json`, and no `Domain Path` header.
 - Releases: keep the version equal in the plugin header, `readme.txt` (`Stable tag`) and the first heading of
-  `CHANGELOG.md`, which CI checks; push a tag.
+  `CHANGELOG.md`, which CI checks; push a tag equal to the version. The release workflow runs CI and compares the tag
+  with the version before uploading.
 
 ## Docs
 

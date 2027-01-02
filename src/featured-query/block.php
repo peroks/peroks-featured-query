@@ -21,7 +21,7 @@ defined( 'ABSPATH' ) || exit;
 // Register the current post options on the core/query block.
 add_filter( 'register_block_type_args', __NAMESPACE__ . '\add_block_attributes', 10, 2 );
 
-// Let the editor preview list the featured posts first.
+// Apply the featured and excluded posts in the editor preview.
 add_action( 'rest_api_init', __NAMESPACE__ . '\add_rest_filters' );
 
 // Enqueue the editor panel of the core/query block.
@@ -30,7 +30,7 @@ add_action( 'enqueue_block_editor_assets', __NAMESPACE__ . '\enqueue_editor_asse
 // Turn the current post options into core's query settings.
 add_filter( 'render_block_context', __NAMESPACE__ . '\apply_current_post_options', 10, 3 );
 
-// Add the featured and excluded posts to the query. Runs after Advanced Query Loop.
+// Add the featured and excluded posts to the query and restore the current terms. Runs after Advanced Query Loop.
 add_filter( 'query_loop_block_query_vars', __NAMESPACE__ . '\filter_query_vars', 20, 2 );
 
 // Order the featured posts first. Runs late, so other sorting filters don't get in front.
@@ -206,11 +206,12 @@ function add_current_terms( array $query, array $taxonomies, int $post_id ): arr
 		}
 	}
 
-	$tax_query = empty( $query['taxQuery'] ) ? [] : $query['taxQuery'];
+	// A hand-written block can have anything here, so both this and `include` are cast.
+	$tax_query = (array) ( $query['taxQuery'] ?? [] );
 
 	// The later keys win, so the block's own filters replace the post's terms.
 	if ( isset( $tax_query['include'] ) || isset( $tax_query['exclude'] ) ) {
-		$own_terms            = array_filter( $tax_query['include'] ?? [] );
+		$own_terms            = array_filter( (array) ( $tax_query['include'] ?? [] ) );
 		$tax_query['include'] = [ ...$terms, ...$own_terms ];
 	} else {
 		$own_terms = array_filter( $tax_query );
@@ -240,11 +241,12 @@ function apply_current_post_options( array $context, array $parsed_block, WP_Blo
 		// Core's own setting, from WordPress 7.1, wins when set.
 		$own_exclude = $parent_block->attributes['excludeCurrentPost'];
 		$exclude     = $parent_block->attributes['query']['excludeCurrent'] ?? $own_exclude;
-		$taxonomies  = $parent_block->attributes['currentPostTaxonomies'];
+		// Core's validation lets any single value through as an array.
+		$taxonomies = array_filter( (array) $parent_block->attributes['currentPostTaxonomies'] );
 
 		if ( $exclude || $taxonomies ) {
-			// A child such as a Group has no query of its own yet.
-			$query = $context['query'] ?? $parent_block->attributes['query'];
+			// A child such as a Group has no query of its own yet. Core's validation lets "" through as an object.
+			$query = (array) ( $context['query'] ?? $parent_block->attributes['query'] );
 
 			// Core doesn't check for a single view, so the plugin's exclusion takes the place of core's.
 			if ( $own_exclude ) {
@@ -291,7 +293,8 @@ function add_terms_to_aql_tax_query( array $query_vars, array $query ): array {
 	$terms = $query['currentPostTerms'] ?? [];
 
 	// Core builds and nests the taxonomy query itself. Only Advanced Query Loop's `tax_query` replaces it.
-	if ( $terms && isset( $query['tax_query'] ) ) {
+	// The terms must be an array, as a hand-written block can have anything here.
+	if ( $terms && is_array( $terms ) && isset( $query['tax_query'] ) ) {
 		$tax_query = $query_vars['tax_query'] ?? [];
 		$clauses   = array_filter( $tax_query, 'is_array' );
 		$filters   = array_filter( $clauses, fn( $clause ) => 'NOT IN' !== ( $clause['operator'] ?? 'IN' ) );
@@ -326,11 +329,14 @@ function add_terms_to_aql_tax_query( array $query_vars, array $query ): array {
 /**
  * Applies the featured and excluded posts of a core/query block to its query vars.
  *
+ * It also adds the current post's terms again where Advanced Query Loop has replaced core's taxonomy query.
+ *
  * @param array    $query_vars The query vars.
  * @param WP_Block $block      The block running the query.
  */
 function filter_query_vars( array $query_vars, WP_Block $block ): array {
-	$query    = $block->context['query'] ?? [];
+	// Core's validation lets "" through as an object.
+	$query    = (array) ( $block->context['query'] ?? [] );
 	$excluded = $query['exclude'] ?? [];
 	$featured = $query['featured'] ?? [];
 
@@ -348,7 +354,10 @@ function filter_query_vars( array $query_vars, WP_Block $block ): array {
  * @param WP_Block $instance The block instance, with the query of its parent in the context.
  */
 function add_featured_post_class( string $content, array $block, WP_Block $instance ): string {
-	$featured = get_ids( $instance->context['query']['featured'] ?? [] );
+	$query = $instance->context['query'] ?? [];
+
+	// A Default query lists the template's own posts, whatever featured posts the block still holds.
+	$featured = empty( $query['inherit'] ) ? get_ids( $query['featured'] ?? [] ) : [];
 
 	if ( ! $featured ) {
 		return $content;
@@ -383,14 +392,20 @@ function add_featured_post_class( string $content, array $block, WP_Block $insta
 function add_featured_orderby( string $orderby, WP_Query $query ): string {
 	global $wpdb;
 
-	$featured = get_ids( $query->get( 'featured' ) );
+	// Set by add_featured_posts(), from the block or the REST request.
+	$featured = $query->get( 'featured' );
+
+	// Sanitized for the SQL below: absint() casts every ID, and zeros and repeats are dropped.
+	$featured = is_array( $featured ) ? array_map( 'absint', $featured ) : [];
+	$featured = array_values( array_unique( array_filter( $featured ) ) );
 
 	if ( $featured ) {
 		// FIELD() gives 0 to all other posts, so it is sorted descending, with the IDs reversed.
-		$reversed = array_reverse( $featured );
-		$ids      = join( ', ', $reversed );
-		$clauses  = array_filter( [ "FIELD( {$wpdb->posts}.ID, {$ids} ) DESC", $orderby ] );
-		$orderby  = join( ', ', $clauses );
+		$post_ids = join( ', ', array_reverse( $featured ) );
+
+		// The IDs are safe in SQL without $wpdb->prepare(): absint() has cast every one of them above.
+		$clauses = array_filter( [ "FIELD( {$wpdb->posts}.ID, {$post_ids} ) DESC", $orderby ] );
+		$orderby = join( ', ', $clauses );
 	}
 
 	return $orderby;
