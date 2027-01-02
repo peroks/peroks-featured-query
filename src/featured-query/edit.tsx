@@ -40,9 +40,9 @@ function FeaturedQueryPanel(props: PanelProps) {
 
 	// A taxonomy the list already includes terms from can't be matched too.
 	const isNested = taxQuery && ('include' in taxQuery || 'exclude' in taxQuery);
-	const included = isNested ? taxQuery.include : taxQuery;
-	const filtered = Object.entries(included || {}).filter(([, terms]) => (terms as number[]).length);
-	const filteredTaxonomies = filtered.map(([taxonomy]) => taxonomy);
+	// A hand-written block can have `null` for the terms.
+	const included = ((isNested ? taxQuery.include : taxQuery) || {}) as Record<string, number[] | null>;
+	const filteredTaxonomies = Object.keys(included).filter((taxonomy) => included[taxonomy]?.length);
 
 	const toggleExcludeCurrent = (value: boolean) => {
 		const excludeCurrent = value || null;

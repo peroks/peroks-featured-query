@@ -291,7 +291,8 @@ function add_terms_to_aql_tax_query( array $query_vars, array $query ): array {
 	$terms = $query['currentPostTerms'] ?? [];
 
 	// Core builds and nests the taxonomy query itself. Only Advanced Query Loop's `tax_query` replaces it.
-	if ( $terms && isset( $query['tax_query'] ) ) {
+	// The terms must be an array, as a hand-written block can have anything here.
+	if ( $terms && is_array( $terms ) && isset( $query['tax_query'] ) ) {
 		$tax_query = $query_vars['tax_query'] ?? [];
 		$clauses   = array_filter( $tax_query, 'is_array' );
 		$filters   = array_filter( $clauses, fn( $clause ) => 'NOT IN' !== ( $clause['operator'] ?? 'IN' ) );
@@ -392,10 +393,11 @@ function add_featured_orderby( string $orderby, WP_Query $query ): string {
 
 	if ( $featured ) {
 		// FIELD() gives 0 to all other posts, so it is sorted descending, with the IDs reversed.
-		// The IDs are safe in SQL without $wpdb->prepare(): absint() has cast every one of them above.
 		$post_ids = join( ', ', array_reverse( $featured ) );
-		$clauses  = array_filter( [ "FIELD( {$wpdb->posts}.ID, {$post_ids} ) DESC", $orderby ] );
-		$orderby  = join( ', ', $clauses );
+
+		// The IDs are safe in SQL without $wpdb->prepare(): absint() has cast every one of them above.
+		$clauses = array_filter( [ "FIELD( {$wpdb->posts}.ID, {$post_ids} ) DESC", $orderby ] );
+		$orderby = join( ', ', $clauses );
 	}
 
 	return $orderby;
