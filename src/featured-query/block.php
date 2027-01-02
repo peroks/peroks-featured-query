@@ -77,12 +77,12 @@ function add_rest_filters(): void {
 }
 
 /**
- * Adds the `featured` collection parameter.
+ * Adds the `featuredPosts` collection parameter.
  *
  * @param array $query_params The collection parameters.
  */
 function add_rest_collection_params( array $query_params ): array {
-	$query_params['featured'] = [
+	$query_params['featuredPosts'] = [
 		'description' => __( 'List these posts first.', 'peroks-featured-query' ),
 		'type'        => 'array',
 		'items'       => [ 'type' => 'integer' ],
@@ -136,8 +136,8 @@ function add_featured_posts( array $query_vars, mixed $value ): array {
 	$post_ids = get_ids( $value );
 
 	if ( $post_ids ) {
-		$query_vars['featured']            = $post_ids;
-		$query_vars['ignore_sticky_posts'] = true;
+		$query_vars['peroks_featured_posts'] = $post_ids;
+		$query_vars['ignore_sticky_posts']   = true;
 	}
 
 	return $query_vars;
@@ -151,7 +151,7 @@ function add_featured_posts( array $query_vars, mixed $value ): array {
  */
 function filter_rest_query( array $query_vars, WP_REST_Request $request ): array {
 	$query_vars = add_excluded_posts( $query_vars, $request['exclude'] );
-	return add_featured_posts( $query_vars, $request['featured'] );
+	return add_featured_posts( $query_vars, $request['featuredPosts'] );
 }
 
 /**
@@ -338,7 +338,7 @@ function filter_query_vars( array $query_vars, WP_Block $block ): array {
 	// Core's validation lets "" through as an object.
 	$query    = (array) ( $block->context['query'] ?? [] );
 	$excluded = $query['exclude'] ?? [];
-	$featured = $query['featured'] ?? [];
+	$featured = $query['featuredPosts'] ?? [];
 
 	$query_vars = add_excluded_posts( $query_vars, $excluded );
 	$query_vars = add_featured_posts( $query_vars, $featured );
@@ -357,7 +357,7 @@ function add_featured_post_class( string $content, array $block, WP_Block $insta
 	$query = $instance->context['query'] ?? [];
 
 	// A Default query lists the template's own posts, whatever featured posts the block still holds.
-	$featured = empty( $query['inherit'] ) ? get_ids( $query['featured'] ?? [] ) : [];
+	$featured = empty( $query['inherit'] ) ? get_ids( $query['featuredPosts'] ?? [] ) : [];
 
 	if ( ! $featured ) {
 		return $content;
@@ -393,7 +393,7 @@ function add_featured_orderby( string $orderby, WP_Query $query ): string {
 	global $wpdb;
 
 	// Set by add_featured_posts(), from the block or the REST request.
-	$featured = $query->get( 'featured' );
+	$featured = $query->get( 'peroks_featured_posts' );
 
 	// Sanitized for the SQL below: absint() casts every ID, and zeros and repeats are dropped.
 	$featured = is_array( $featured ) ? array_map( 'absint', $featured ) : [];

@@ -11,7 +11,7 @@ export type Query = {
 	inherit: boolean;
 	exclude?: number[];
 	excludeCurrent?: boolean | null;
-	featured?: number[];
+	featuredPosts?: number[];
 	parents?: number[];
 	taxQuery?: TaxQuery | null;
 };
